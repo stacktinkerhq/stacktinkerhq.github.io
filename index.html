@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackTinker — شرح IT بالعربي، بإيدك وعلى جهازك</title>
+<meta name="description" content="StackTinker قناة عربية لمهندسي IT: Windows Server وActive Directory وGPO والملفات والأمان، بشرح عملي وفحص خطوة بخطوة.">
+<meta property="og:title" content="StackTinker — شرح IT بالعربي">
+<meta property="og:description" content="Windows Server وActive Directory وGPO والملفات والأمان، بشرح عملي بالعربي.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%2338bdf8' font-family='monospace'%3EST%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111a2e; --panel2:#16223c; --text:#e8eefc; --muted:#9db0d0;
+    --accent:#38bdf8; --accent2:#22c55e; --line:#22304d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 600px at 85% -10%, #14304f 0%, transparent 60%), var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    line-height:1.9; font-size:17px;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#1e3a5f,#0b1120);border:1px solid var(--line);display:grid;place-items:center;font-family:monospace;font-weight:700;color:var(--accent);font-size:18px}
+  .brand h1{font-size:22px;margin:0;letter-spacing:.3px}
+  .brand span{color:var(--muted);font-size:14px}
+  nav{margin-inline-start:auto;display:flex;gap:18px;font-size:15px}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--text)}
+  .hero{padding:70px 0 46px}
+  .tag{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid #1d4d33;background:#0e2a1c;border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .hero h2{font-size:40px;line-height:1.35;margin:0 0 14px;letter-spacing:-.5px}
+  .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#04202e}
+  .btn-primary:hover{background:#5ccdfa;text-decoration:none}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+  .btn-ghost:hover{background:var(--panel2);text-decoration:none}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h3{font-size:24px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 24px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;transition:.15s}
+  .card:hover{border-color:#2f4a75;transform:translateY(-2px)}
+  .card h4{margin:0 0 6px;font-size:17px;line-height:1.6}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .meta{margin-top:12px;font-size:13px;color:#7f93b5;font-family:monospace;direction:ltr;text-align:right}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:12px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean strong{color:var(--text);font-weight:600}
+  .note{background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--accent);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:15px}
+  footer{padding:34px 0 50px;color:#7f93b5;font-size:14px;border-top:1px solid var(--line)}
+  footer p{margin:6px 0}
+  @media (max-width:640px){
+    .hero h2{font-size:30px}
+    nav{width:100%;margin-top:10px}
+    body{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <div class="logo">ST</div>
+    <div>
+      <h1>StackTinker</h1>
+      <span>قناة IT بالعربي — جرّبها بإيدك، افهمها بالعربي</span>
+    </div>
+    <nav>
+      <a href="#videos">الفيديوهات</a>
+      <a href="#tracks">المسارات</a>
+      <a href="#refs">المراجع</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="tag">شرح عملي · ويندوز سيرفر · Active Directory · أمان</span>
+    <h2>مشكلة على السيرفر، وشرح بيوصلك للسبب — مش بس للخطوة.</h2>
+    <p>StackTinker قناة عربية لمهندسي IT: Windows Server وActive Directory وGPO والملفات والأمان. كل فيديو بيبدأ من مشكلة حقيقية، ويمشي على ترتيب فحص بيوصل للسبب، بالأوامر والشاشات.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.youtube.com/@StackTinker" target="_blank" rel="noopener">القناة على يوتيوب</a>
+      <a class="btn btn-ghost" href="#videos">شوف الفيديوهات</a>
+    </div>
+  </div>
+
+  <section id="videos">
+    <div class="wrap">
+      <h3>أحدث الشروحات</h3>
+      <p class="sub">فيديوهات طويلة، كل واحد بيحل مشكلة كاملة من أولها لآخرها.</p>
+      <div class="grid">
+        <a class="card" href="https://youtu.be/D5Ck98zS0Wg" target="_blank" rel="noopener">
+          <h4>الـ GPO مش بيتطبق؟ ترتيب الفحص اللي بيوصل للسبب</h4>
+          <p>من أول gpresult لحد الأحداث اللي بتقولك مين منع التطبيق.</p>
+          <div class="meta">GPO · 8:56</div>
+        </a>
+        <a class="card" href="https://youtu.be/QqXj3TL4q1k" target="_blank" rel="noopener">
+          <h4>الـ GPO بتتطبق هنا ومش هناك؟ فحص الـ AD replication والـ SYSVOL</h4>
+          <p>لما السياسة توصل لسيرفر وما توصلش للتاني: replication وSYSVOL خطوة بخطوة.</p>
+          <div class="meta">AD · 7:12</div>
+        </a>
+        <a class="card" href="https://youtu.be/UC2w8-hbgOM" target="_blank" rel="noopener">
+          <h4>حل مشكلة Access Denied على Windows File Share</h4>
+          <p>Share وNTFS Permissions: الفحص اللي بيوريك الصلاحية الفعلية.</p>
+          <div class="meta">File Share</div>
+        </a>
+        <a class="card" href="https://youtu.be/ufsv-fxGbws" target="_blank" rel="noopener">
+          <h4>Share Permissions وNTFS Permissions — الفرق اللي بيخلي الفولدر يفتح</h4>
+          <p>الفرق بين الصلاحيتين، وإزاي بيتجمعوا في النتيجة النهائية.</p>
+          <div class="meta">File Share</div>
+        </a>
+        <a class="card" href="https://youtu.be/GsFNnPdTemI" target="_blank" rel="noopener">
+          <h4>فحص جهاز ويندوز مشبوه من غير ما تلمسه</h4>
+          <p>Check-Compromise: علامات الاختراق والأوامر اللي تجيبها من بعيد.</p>
+          <div class="meta">Security</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks">
+    <div class="wrap">
+      <h3>المسارات</h3>
+      <p class="sub">القناة ماشية على مسارات واضحة، وكل مسار بيكمل اللي قبله.</p>
+      <ul class="clean">
+        <li><strong>Windows Server من الصفر:</strong> تجهيز معمل، أول Domain Controller، وبعدها الخدمات الأساسية.</li>
+        <li><strong>Active Directory:</strong> المستخدمين والصلاحيات، وDNS اللي بيدور عليه الـ DC، والـ replication بين السيرفرات.</li>
+        <li><strong>Group Policy:</strong> إزاي السياسة بتتطبق، وترتيب الفحص لما ما تتطبقش.</li>
+        <li><strong>الملفات والصلاحيات:</strong> Share وNTFS، والوصول المرفوض وأسبابه.</li>
+        <li><strong>الأمان:</strong> التنبيهات الأمنية وفحص الجهاز المشبوه، بالمصادر الرسمية.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="refs">
+    <div class="wrap">
+      <h3>المراجع</h3>
+      <p class="sub">الشرح مبني على التوثيق الرسمي، والمراجع بتتحدث مع كل فيديو.</p>
+      <ul class="clean">
+        <li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/verify-srv-dns-records-have-been-created" target="_blank" rel="noopener">Microsoft Learn — التحقق من إن سجلات SRV اتعملت في DNS</a></li>
+        <li><a href="https://www.youtube.com/@StackTinker" target="_blank" rel="noopener">كل الشروحات على القناة</a></li>
+      </ul>
+      <div class="note">في المستقبل ممكن نستخدم روابط تابعة (affiliate) لبعض الأدوات اللي بنشرحها، عشان القناة تكمل. أي رابط من النوع ده هيتكتب بوضوح في الوصف، ورأينا في الأداة مش بيتبدل عشان عمولة.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>StackTinker — شرح IT بالعربي. © 2026</p>
+    <p>الفيديوهات على <a href="https://www.youtube.com/@StackTinker" target="_blank" rel="noopener">يوتيوب</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
